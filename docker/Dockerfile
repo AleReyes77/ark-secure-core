@@ -1,4 +1,4 @@
-FROM node:24-slim AS panel
+FROM node:26-slim AS panel
 WORKDIR /panel
 COPY apps/dashboard/package*.json ./
 RUN npm ci
