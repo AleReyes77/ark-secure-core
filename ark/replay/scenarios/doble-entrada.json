@@ -1,0 +1,15 @@
+{
+  "id": "doble-entrada",
+  "titulo": "Dos entradas que se suplen entre sí",
+  "pregunta": "¿Qué pasa cuando hay dos caminos hacia el mismo fallo?",
+  "regla": "objeto-ajeno",
+  "pasos": [
+    {"id": "p1", "identidad": "ana", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Ana entra desde el teléfono"},
+    {"id": "p2", "identidad": "ana", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Ana entra desde la computadora"},
+    {"id": "p3", "identidad": "ana", "metodo": "GET", "ruta": "/api/estado", "texto": "Ana consulta el estado"},
+    {"id": "p4", "identidad": "ana", "metodo": "GET", "ruta": "/api/documentos/2", "texto": "Ana pide el documento de Beto"}
+  ],
+  "intervenciones": [
+    {"id": "corregir", "texto": "Usar la versión corregida", "variante": "corregida"}
+  ]
+}

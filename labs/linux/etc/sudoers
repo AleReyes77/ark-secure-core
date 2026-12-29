@@ -1,0 +1,5 @@
+# Archivo de laboratorio, inseguro a propósito.
+Defaults env_reset
+root ALL=(ALL:ALL) ALL
+%sudo ALL=(ALL:ALL) ALL
+beto ALL=(root) NOPASSWD: /usr/bin/find

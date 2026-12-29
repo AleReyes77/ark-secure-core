@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Abrir en el navegador",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "wsl.exe -d Ubuntu -- bash -lc '~/.venvs/ark/bin/ark servir'",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "(https?://[^\\s\\u001b]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}

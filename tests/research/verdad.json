@@ -1,0 +1,7 @@
+{
+  "documento-ajeno": ["p1", "p5"],
+  "rol-obsoleto": ["p1", "p2", "p4", "p6"],
+  "sesion-revocada": ["p1", "p4", "p5"],
+  "doble-entrada": ["p1", "p2", "p4"],
+  "uso-legitimo": []
+}

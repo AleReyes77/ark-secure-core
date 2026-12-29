@@ -1,0 +1,12 @@
+{
+  "id": "uso-legitimo",
+  "titulo": "Uso normal, sin ningún fallo",
+  "pregunta": "¿El motor inventa problemas donde no los hay?",
+  "regla": "privilegio-obsoleto",
+  "pasos": [
+    {"id": "p1", "identidad": "beto", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Beto entra como auditor"},
+    {"id": "p2", "identidad": "beto", "metodo": "GET", "ruta": "/api/documentos/2", "texto": "Beto lee su documento"},
+    {"id": "p3", "identidad": "beto", "metodo": "POST", "ruta": "/api/exportar", "texto": "Beto exporta con permiso"}
+  ],
+  "intervenciones": []
+}

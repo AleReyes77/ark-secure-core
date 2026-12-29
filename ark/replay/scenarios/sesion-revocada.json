@@ -1,0 +1,20 @@
+{
+  "id": "sesion-revocada",
+  "titulo": "La sesión de Ana sirve después de salir",
+  "pregunta": "¿Qué permite seguir usando una sesión que su dueña ya cerró?",
+  "regla": "sesion-revocada",
+  "pasos": [
+    {"id": "p1", "identidad": "ana", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Ana entra"},
+    {"id": "p2", "identidad": "ana", "metodo": "GET", "ruta": "/api/documentos/1", "texto": "Ana lee su documento"},
+    {"id": "p3", "identidad": "beto", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Beto entra"},
+    {"id": "p4", "identidad": "ana", "metodo": "POST", "ruta": "/api/salir", "texto": "Ana sale"},
+    {"id": "p5", "identidad": "ana", "metodo": "GET", "ruta": "/api/documentos/1", "usar_sesion_de": "p1", "texto": "Alguien reutiliza la sesión de Ana"}
+  ],
+  "intervenciones": [
+    {"id": "corregir", "texto": "Usar la versión corregida", "variante": "corregida"}
+  ],
+  "funcional": [
+    {"id": "f1", "identidad": "ana", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "espera": 200, "texto": "Ana entra"},
+    {"id": "f2", "identidad": "ana", "metodo": "GET", "ruta": "/api/documentos/1", "espera": 200, "texto": "Ana lee su documento"}
+  ]
+}

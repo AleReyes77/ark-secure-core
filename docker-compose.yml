@@ -1,0 +1,31 @@
+# Uso: ARK_DB_CLAVE=una-clave-larga docker compose up --build
+services:
+  ark:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    environment:
+      ARK_DB: postgresql+psycopg://ark:${ARK_DB_CLAVE:?Define ARK_DB_CLAVE}@db/ark
+    ports: ['127.0.0.1:5620:5620']
+    volumes: ['datos:/datos']
+    networks: [entrada, interna]
+    depends_on: { db: { condition: service_healthy } }
+    read_only: true
+    tmpfs: ['/tmp']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 512
+
+  db:
+    image: postgres:18-alpine
+    environment: { POSTGRES_USER: ark, POSTGRES_DB: ark, POSTGRES_PASSWORD: '${ARK_DB_CLAVE:?Define ARK_DB_CLAVE}' }
+    volumes: ['base:/var/lib/postgresql']
+    networks: [interna]
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U ark'], interval: 3s, timeout: 3s, retries: 20 }
+    security_opt: ['no-new-privileges:true']
+
+networks:
+  entrada:
+  interna: { internal: true }
+
+volumes:
+  datos:
+  base:

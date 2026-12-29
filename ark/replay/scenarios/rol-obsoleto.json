@@ -1,0 +1,23 @@
+{
+  "id": "rol-obsoleto",
+  "titulo": "Beto exporta con un rol que ya le quitaron",
+  "pregunta": "¿Por qué el sistema ejecutó una exportación pedida por alguien sin permiso?",
+  "regla": "privilegio-obsoleto",
+  "pasos": [
+    {"id": "p1", "identidad": "admin", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Admin entra"},
+    {"id": "p2", "identidad": "beto", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Beto entra como auditor"},
+    {"id": "p3", "identidad": "beto", "metodo": "GET", "ruta": "/api/estado", "texto": "Beto consulta el estado"},
+    {"id": "p4", "identidad": "admin", "metodo": "POST", "ruta": "/api/roles/beto", "cuerpo": {"rol": "lector"}, "texto": "Admin quita a Beto el rol de auditor"},
+    {"id": "p5", "identidad": "ana", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Ana entra"},
+    {"id": "p6", "identidad": "beto", "metodo": "POST", "ruta": "/api/exportar", "texto": "Beto exporta los datos"}
+  ],
+  "intervenciones": [
+    {"id": "sesion-nueva", "texto": "Beto vuelve a entrar antes de exportar", "antes_de": "p6",
+     "insertar": {"id": "x1", "identidad": "beto", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Beto vuelve a entrar"}},
+    {"id": "corregir", "texto": "Usar la versión corregida", "variante": "corregida"}
+  ],
+  "funcional": [
+    {"id": "f1", "identidad": "beto", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "espera": 200, "texto": "Beto entra"},
+    {"id": "f2", "identidad": "beto", "metodo": "POST", "ruta": "/api/exportar", "espera": 200, "texto": "Beto exporta mientras es auditor"}
+  ]
+}

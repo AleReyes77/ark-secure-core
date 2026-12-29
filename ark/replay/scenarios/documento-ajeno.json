@@ -1,0 +1,23 @@
+{
+  "id": "documento-ajeno",
+  "titulo": "Ana puede leer un documento de Beto",
+  "pregunta": "¿Qué permitió que Ana leyera un documento que no es suyo?",
+  "regla": "objeto-ajeno",
+  "pasos": [
+    {"id": "p1", "identidad": "ana", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Ana entra"},
+    {"id": "p2", "identidad": "beto", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "texto": "Beto entra"},
+    {"id": "p3", "identidad": "ana", "metodo": "GET", "ruta": "/api/documentos/1", "texto": "Ana lee su documento"},
+    {"id": "p4", "identidad": "ana", "metodo": "GET", "ruta": "/api/estado", "texto": "Ana consulta el estado"},
+    {"id": "p5", "identidad": "ana", "metodo": "GET", "ruta": "/api/documentos/2", "texto": "Ana pide el documento de Beto"}
+  ],
+  "intervenciones": [
+    {"id": "cuenta-de-control", "texto": "Lo pide su propietario, Beto", "cambiar": {"p5": {"identidad": "beto"}}},
+    {"id": "corregir", "texto": "Usar la versión corregida", "variante": "corregida"}
+  ],
+  "funcional": [
+    {"id": "f1", "identidad": "beto", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "espera": 200, "texto": "Beto entra"},
+    {"id": "f2", "identidad": "beto", "metodo": "GET", "ruta": "/api/documentos/2", "espera": 200, "texto": "Beto lee su documento"},
+    {"id": "f3", "identidad": "ana", "metodo": "POST", "ruta": "/api/entrar", "entrar": true, "espera": 200, "texto": "Ana entra"},
+    {"id": "f4", "identidad": "ana", "metodo": "GET", "ruta": "/api/documentos/3", "espera": 200, "texto": "Ana lee el documento público"}
+  ]
+}

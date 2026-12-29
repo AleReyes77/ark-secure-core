@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  motor:
+    name: Motor (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v6
+        with: { python-version: '${{ matrix.python }}' }
+      - name: Permitir celdas sin privilegios
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: pip install -e '.[servidor,pruebas]'
+      - run: ruff check .
+      - run: pytest -rs
+
+  panel:
+    name: Panel (TypeScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run: { working-directory: apps/dashboard }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
+  contenedor:
+    name: Docker con PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ARK_DB_CLAVE: solo-para-esta-prueba
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: docker compose up --build --wait --wait-timeout 120
+      - name: Investigar un incidente dentro del contenedor
+        run: |
+          docker compose exec -T ark ark demostracion
+          caso=$(docker compose exec -T ark ark casos | cut -f1)
+          docker compose exec -T ark ark verificar "$caso"
+          docker compose exec -T ark ark informe "$caso" | grep 'confirmado en laboratorio'
+          curl -fsS http://127.0.0.1:5620/ | grep 'Ark Secure Core'
+      - if: failure()
+        run: docker compose logs

@@ -1,0 +1,4 @@
+# Archivo de laboratorio, inseguro a propósito.
+Port 22
+PermitRootLogin yes
+PasswordAuthentication yes

@@ -1,0 +1,13 @@
+{
+  "clave": "solo-laboratorio",
+  "usuarios": {
+    "admin": "administrador",
+    "ana": "lector",
+    "beto": "auditor"
+  },
+  "documentos": {
+    "1": {"titulo": "Turnos de enero", "propietario": "ana", "texto": "Lunes y jueves"},
+    "2": {"titulo": "Nómina de enero", "propietario": "beto", "texto": "Dato inventado para el laboratorio"},
+    "3": {"titulo": "Menú de la semana", "propietario": "beto", "publico": true, "texto": "Sopa y arroz"}
+  }
+}
