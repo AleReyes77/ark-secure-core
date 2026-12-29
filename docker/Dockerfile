@@ -5,7 +5,7 @@ RUN npm ci
 COPY apps/dashboard ./
 RUN npm run build
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 WORKDIR /app
 RUN useradd --uid 10001 --create-home ark && install -d -o ark -g ark -m 700 /datos
 COPY pyproject.toml README.md LICENSE ./
