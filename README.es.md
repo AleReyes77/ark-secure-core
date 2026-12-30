@@ -29,6 +29,9 @@ Cada relación lleva uno de cinco niveles de certeza, y solo el más alto se lla
 
 Hace falta Linux o WSL con Python 3.12 o posterior, Node.js 24 y `bubblewrap` (`sudo apt install bubblewrap`).
 
+En Ubuntu 26.04 el perfil de AppArmor `bwrap-userns-restrict` impide capturar la red dentro de la celda. Ark funciona igual, pero
+sin esa capa, y el caso lo avisa. En WSL no ocurre.
+
 ```bash
 bash scripts/preparar.sh
 ~/.venvs/ark/bin/ark servir

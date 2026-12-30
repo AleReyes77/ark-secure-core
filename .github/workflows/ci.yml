@@ -29,6 +29,8 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -yq bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          # Ubuntu 26.04 trae un perfil que impide a la celda ver su propia red. Aquí se quita para probar la captura.
+          sudo apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict || true
       - run: pip install -e '.[servidor,pruebas]'
       - run: ruff check .
       - run: pytest -rs

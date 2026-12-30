@@ -34,6 +34,9 @@ Every link carries one of five levels of certainty, and only the top one is call
 
 You need Linux or WSL with Python 3.12+, Node.js 24 and `bubblewrap` (`sudo apt install bubblewrap`).
 
+On Ubuntu 26.04 the AppArmor profile `bwrap-userns-restrict` blocks packet capture inside the cell. Ark still works, without that
+layer, and the case says so. WSL is not affected.
+
 ```bash
 bash scripts/preparar.sh
 ~/.venvs/ark/bin/ark servir
