@@ -29,6 +29,8 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -yq bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          . /etc/os-release; echo "$PRETTY_NAME"; ls /etc/apparmor.d | grep -i bwrap; sudo aa-status 2>/dev/null | grep -i bwrap
+          bwrap --unshare-all --uid 0 --gid 0 --cap-add CAP_NET_RAW --ro-bind / / python3 -c 'import socket; socket.socket(socket.AF_PACKET, socket.SOCK_RAW)' || true
       - run: pip install -e '.[servidor,pruebas]'
       - run: ruff check .
       - run: pytest -rs

@@ -20,11 +20,20 @@ PAUSA = 0.004  # Lo que tarda, más o menos, una petición: es el placebo de un 
 PAQUETE_PROPIO = 4  # En la interfaz local cada paquete se ve dos veces; el tipo 4 es la copia de salida.
 
 
-def capturar(archivo: Path, fin: threading.Event) -> None:
+def abrir_escucha() -> socket.socket | None:
+    """Permiso para ver los paquetes de la celda. Algunos Linux lo niegan con AppArmor: entonces el caso queda sin red y lo dice."""
+    try:
+        s = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.ntohs(3))
+    except PermissionError:
+        return None
+    s.bind(("lo", 0))
+    s.settimeout(0.05)
+    return s
+
+
+def capturar(s: socket.socket, archivo: Path, fin: threading.Event) -> None:
     """Escribe un PCAP con todo lo que pasa por la red interna de la celda."""
-    with socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.ntohs(3)) as s, open(archivo, "wb") as f:
-        s.bind(("lo", 0))
-        s.settimeout(0.05)
+    with s, open(archivo, "wb") as f:
         f.write(struct.pack("<IHHiIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1))
         while not fin.is_set():
             try:
@@ -78,8 +87,8 @@ def main(celda: Path) -> None:
     pedido = json.loads((celda / "pedido.json").read_text())
     clave = json.loads((celda / "estado.json").read_text())["clave"]
     fin, hilo = threading.Event(), None
-    if pedido["con_red"]:
-        hilo = threading.Thread(target=capturar, args=(celda / "red.pcap", fin))
+    if pedido["con_red"] and (escucha := abrir_escucha()):
+        hilo = threading.Thread(target=capturar, args=(escucha, celda / "red.pcap", fin))
         hilo.start()
     entorno = {**os.environ, "ARK_CELDA": str(celda), "ARK_CORREGIDA": "1" if pedido["variante"] == "corregida" else "0"}
     aplicacion = subprocess.Popen([sys.executable, LABORATORIO / "sensor.py", LABORATORIO / "app.py"], env=entorno)
